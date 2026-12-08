@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Links | Jam Abad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================
+   COLORS, FONTS & BASE
+   ========================================================== */
+:root {
+  --accent: #6b1010;
+  --accent-ink: #ffffff;
+  --bg: #c8d4d6;
+  --card: #d6dfe1;
+  --ink: #1c1618;
+  --muted: #4d5a5d;
+  --line: #b3c2c5;
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+/* ==========================================================
+   PAGE (one narrow column, made for phones)
+   ========================================================== */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 48px) 24px 56px;
+}
+
+
+/* ==========================================================
+   TOP: photo, name, tagline, TikTok + Substack
+   ========================================================== */
+.top {
+  text-align: center;
+}
+
+.avatar {
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  background: var(--card);
+}
+
+h1 {
+  font: 500 clamp(3rem, 14vw, 4rem)/1 var(--display);
+  letter-spacing: -0.015em;
+  margin: 22px 0 14px;
+}
+
+.tagline {
+  margin: 0 0 22px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* TikTok + Substack tiles, then email */
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 12px;
+  background: var(--card);
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tile:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.tile.wide {
+  grid-column: 1 / -1;
+  font-size: 1.05rem;
+}
+
+.tile svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.15s;
+}
+
+.tile:hover svg {
+  stroke: var(--accent-ink);
+}
+
+.tile .num {
+  font: 500 1.7rem/1 var(--display);
+}
+
+
+/* ==========================================================
+   LINKS LIST
+   ========================================================== */
+.kicker {
+  margin: 44px 0 0;
+  padding-bottom: 12px;
+  border-bottom: 8px solid var(--accent);
+  font: 500 1.1rem/1.2 var(--body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.item .txt {
+  min-width: 0;
+}
+
+.item b {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.item span.sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.95rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+a.item:hover b {
+  color: var(--accent);
+}
+
+.arrow {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the "Copy code" button */
+.copy {
+  flex: none;
+  min-width: 112px;
+  padding: 11px 20px;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 600 0.9rem/1 var(--body);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.copy:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+.copy.done {
+  background: transparent;
+  color: var(--accent);
+}
+
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+footer {
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 30px 24px calc(env(safe-area-inset-bottom, 0px) + 30px);
+  text-align: center;
+}
+
+footer p {
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+footer a {
+  display: inline-block;
+  padding: 7px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+footer a:hover {
+  background: var(--accent-ink);
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<main>
+
+  <header class="top">
+    <img class="avatar" src="portfolio-assets/icon.jpeg" alt="Jam Abad">
+    <h1>Jam Abad</h1>
+    <p class="tagline">Engineer · Creator · Money</p>
+
+    <div class="tiles">
+      <!-- Top buttons: TikTok and Substack (replace 00K with your follower counts) -->
+      <a class="tile" href="https://www.tiktok.com/@jambxd_" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 3v11.2a3.4 3.4 0 1 1-3.4-3.4"/>
+          <path d="M14 3c.3 2.5 1.9 4.3 4.6 4.6"/>
+        </svg>
+        <span class="num">00K</span>
+        <span class="sr-only">followers on TikTok</span>
+      </a>
+      <a class="tile" href="https://scaleshift.substack.com/?utm_campaign=profile_chips" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 4h16M4 8.5h16"/>
+          <path d="M4.5 13h15v8l-7.5-4.2L4.5 21z"/>
+        </svg>
+        <span class="num">00K</span>
+        <span class="sr-only">subscribers on Substack</span>
+      </a>
+
+      <a class="tile wide" href="mailto:work.jmabad@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="M3 7l9 6 9-6"/>
+        </svg>
+        <span>work.jmabad@gmail.com</span>
+      </a>
+    </div>
+  </header>
+
+  <p class="kicker">Links</p>
+
+  <ul class="items">
+
+    <!--
+      CODE ROWS: change the title, the line under it, and data-code.
+      data-code is the exact text that gets copied when someone taps "Copy code".
+    -->
+    <li class="item">
+      <div class="txt">
+        <b>Maribank</b>
+        <span class="sub">Sign up with my referral code YOURCODE</span>
+      </div>
+      <button class="copy" type="button" data-code="YOURCODE">Copy code</button>
+    </li>
+
+    <li class="item">
+      <div class="txt">
+        <b>Brand name</b>
+        <span class="sub">10% off with code YOURCODE</span>
+      </div>
+      <button class="copy" type="button" data-code="YOURCODE">Copy code</button>
+    </li>
+
+    <!--
+      LINK ROWS: change the href, the title and the line under it.
+    -->
+    <li>
+      <a class="item" href="https://scaleshift.substack.com/?utm_campaign=profile_chips" target="_blank" rel="noopener">
+        <div class="txt">
+          <b>Scale Shift newsletter</b>
+          <span class="sub">Personal finance, career, and personal growth</span>
+        </div>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+    </li>
+
+    <li>
+      <a class="item" href="resources.html">
+        <div class="txt">
+          <b>Free Resources</b>
+          <span class="sub">Templates, coming soon</span>
+        </div>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+    </li>
+
+    <li>
+      <a class="item" href="mailto:work.jmabad@gmail.com">
+        <div class="txt">
+          <b>Work with me</b>
+          <span class="sub">For brand partnerships and collaborations</span>
+        </div>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+    </li>
+
+  </ul>
+
+</main>
+
+<footer>
+  <p>© 2026 Jam Abad</p>
+  <a href="index.html">Visit my website</a>
+</footer>
+
+<div class="sr-only" id="status" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var status = document.getElementById('status');
+
+  function fallbackCopy(text, done) {
+    var t = document.createElement('textarea');
+    t.value = text;
+    t.setAttribute('readonly', '');
+    t.style.position = 'fixed';
+    t.style.opacity = '0';
+    document.body.appendChild(t);
+    t.select();
+    try {
+      document.execCommand('copy');
+      done();
+    } catch (e) {}
+    document.body.removeChild(t);
+  }
+
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.getAttribute('data-code');
+
+      function done() {
+        btn.textContent = 'Copied!';
+        btn.classList.add('done');
+        status.textContent = 'Code ' + code + ' copied';
+        setTimeout(function () {
+          btn.textContent = 'Copy code';
+          btn.classList.remove('done');
+        }, 1600);
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code).then(done, function () {
+          fallbackCopy(code, done);
+        });
+      } else {
+        fallbackCopy(code, done);
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
